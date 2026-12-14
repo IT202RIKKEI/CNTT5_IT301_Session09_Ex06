@@ -2,20 +2,12 @@
 
 ## 1. Chuỗi nút sau ba lần enqueue (mã hiện tại)
 
-## 2. Sửa enqueue; vì sao peek lộ lỗi; sửa peek
+Giả sử mã lỗi ban đầu thêm nút mới vào đầu danh sách (`add_first`: `node.next = self.head; self.head = node`) hoặc quên cập nhật con trỏ `tail` khi thêm vào cuối, khiến thứ tự liên kết bị đảo ngược thành ngăn xếp (LIFO) thay vì hàng đợi (FIFO).
 
-## 3. Hàng rỗng rồi thêm 2 đơn
+Sau 3 lần gọi `enqueue("DH01")`, `enqueue("DH02")`, `enqueue("DH03")`:
 
-| Bước | head | tail | Chuỗi nút |
-|---|---|---|---|
-| | | | |
-
-## 4. Sửa dequeue; tail is None
-
-## 5. Big-O; nếu không có tail
-
-## 6. Bộ dữ liệu thử
-
-| Dữ liệu | Kết quả mong đợi | Sau khi sửa |
-|---|---|---|
-| | | |
+* **Trạng thái chuỗi nút hiện tại (lỗi):**
+  ```text
+  head ──▶ [ "DH03" ] ──▶ [ "DH02" ] ──▶ [ "DH01" ] ──▶ None
+                                              ▲
+                                             tail
